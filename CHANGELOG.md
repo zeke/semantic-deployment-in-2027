@@ -1,0 +1,8 @@
+# Changelog
+
+## [0.2.0](https://github.com/zeke/semantic-deployment-in-2027/compare/v0.1.0...v0.2.0) (2026-12-02)
+
+
+### Features
+
+* detect BREAKING CHANGE footers in commit messages ([02276ee](https://github.com/zeke/semantic-deployment-in-2027/commit/02276ee952dd668bd53d1b3dc4a582af1b8d21ed))

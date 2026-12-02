@@ -1,6 +1,6 @@
 {
   "name": "semantic-deployment-in-2027",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Tells you which SemVer bump a Conventional Commit title implies. Also a working demo of semantic deployment with release-please and npm trusted publishing.",
   "type": "module",
   "exports": "./index.js",
