@@ -15,6 +15,15 @@ test('! is a major bump', () => {
   assert.equal(bump('refactor(api)!: rename everything'), 'major')
 })
 
+test('BREAKING CHANGE footer is a major bump', () => {
+  assert.equal(bump('feat: new config\n\nBREAKING CHANGE: the old config is gone'), 'major')
+  assert.equal(bump('fix: tweak\n\nBREAKING-CHANGE: output changed'), 'major')
+})
+
+test('BREAKING CHANGE in the middle of a line is not a footer', () => {
+  assert.equal(bump('fix: mention BREAKING CHANGE: in docs'), 'patch')
+})
+
 test('scopes are allowed', () => {
   assert.equal(bump('fix(parser): handle empty input'), 'patch')
 })
