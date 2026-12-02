@@ -24,6 +24,11 @@ test('BREAKING CHANGE in the middle of a line is not a footer', () => {
   assert.equal(bump('fix: mention BREAKING CHANGE: in docs'), 'patch')
 })
 
+test('types are case-insensitive', () => {
+  assert.equal(bump('Feat: add a thing'), 'minor')
+  assert.equal(bump('FIX: correct a thing'), 'patch')
+})
+
 test('scopes are allowed', () => {
   assert.equal(bump('fix(parser): handle empty input'), 'patch')
 })
