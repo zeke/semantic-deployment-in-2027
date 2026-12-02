@@ -7,7 +7,8 @@ const breakingFooter = /^BREAKING[ -]CHANGE: /m
 export function bump (message) {
   const match = header.exec(message)
   if (!match) return null
-  const [, type, breaking] = match
+  const [, rawType, breaking] = match
+  const type = rawType.toLowerCase()
   if (breaking || breakingFooter.test(message)) return 'major'
   if (type === 'feat') return 'minor'
   if (type === 'fix') return 'patch'
