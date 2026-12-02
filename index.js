@@ -1,12 +1,14 @@
 const header = /^(\w+)(?:\([^)]*\))?(!)?: .+/
+const breakingFooter = /^BREAKING[ -]CHANGE: /m
 
-// Returns the SemVer bump implied by a Conventional Commit title:
-// "major", "minor", "patch", or null if the title doesn't call for a release.
-export function bump (title) {
-  const match = header.exec(title)
+// Returns the SemVer bump implied by a Conventional Commit message:
+// "major", "minor", "patch", or null if the message doesn't call for a release.
+// Accepts a PR title or a full commit message with a body and footers.
+export function bump (message) {
+  const match = header.exec(message)
   if (!match) return null
   const [, type, breaking] = match
-  if (breaking) return 'major'
+  if (breaking || breakingFooter.test(message)) return 'major'
   if (type === 'feat') return 'minor'
   if (type === 'fix') return 'patch'
   return null
