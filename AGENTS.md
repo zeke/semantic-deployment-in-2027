@@ -17,7 +17,7 @@ Keep this file current. When you change the workflows, tooling, release process,
 
 - PR titles must use Conventional Commit prefixes (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`, `feat!:` for breaking). PRs are squash merged with the PR title as the commit message, so the title decides the version bump.
 - Never bump `version` in `package.json` or edit `CHANGELOG.md` by hand. release-please owns both.
-- Don't push to `main` directly. Open a PR.
+- Don't push to `main` directly. Open a PR. A ruleset ("Protect main") enforces this: PRs only, squash only, no force pushes, and the `test` and `Validate PR title` checks must pass. If you rename either job, update the ruleset's required checks too, or every PR will be blocked.
 - The README is written in first person, in Zeke's voice. No em dashes.
 
 ## Gotchas
