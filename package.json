@@ -1,0 +1,29 @@
+{
+  "name": "semantic-deployment-in-2027",
+  "version": "0.1.0",
+  "description": "Tells you which SemVer bump a Conventional Commit title implies. Also a working demo of semantic deployment with release-please and npm trusted publishing.",
+  "type": "module",
+  "exports": "./index.js",
+  "files": [
+    "index.js"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zeke/semantic-deployment-in-2027.git"
+  },
+  "homepage": "https://github.com/zeke/semantic-deployment-in-2027#readme",
+  "keywords": [
+    "semver",
+    "conventional-commits",
+    "release-please",
+    "trusted-publishing"
+  ],
+  "author": "Zeke Sikelianos <zeke@sikelianos.com>",
+  "license": "MIT"
+}
