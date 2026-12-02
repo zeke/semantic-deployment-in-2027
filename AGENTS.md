@@ -19,3 +19,11 @@ Keep this file current. When you change the workflows, tooling, release process,
 - Never bump `version` in `package.json` or edit `CHANGELOG.md` by hand. release-please owns both.
 - Don't push to `main` directly. Open a PR.
 - The README is written in first person, in Zeke's voice. No em dashes.
+
+## Gotchas
+
+- The repo's squash commit message is set to `BLANK` (PR title only). Don't change it: with `PR_BODY`, prose like "BREAKING CHANGE:" in a PR description is parsed as a footer and release-please bumps the major version. To fix a merged commit, add a `BEGIN_COMMIT_OVERRIDE ... END_COMMIT_OVERRIDE` block to the merged PR's body and re-run the Release workflow.
+- Release PRs are opened with `GITHUB_TOKEN`, so their CI runs start as `action_required`. Approve with `gh api -X POST repos/zeke/semantic-deployment-in-2027/actions/runs/RUN_ID/approve`.
+- After a publish, npm takes several minutes to make the version installable. `npm view` returning 404 right after a green publish job is normal.
+- Manual npm commands that need auth (Zeke uses a passkey) fail with `EOTP` in a non-interactive shell. Wrap them in `script -q /dev/null npm ... --auth-type=web`, then open the printed `https://www.npmjs.com/auth/cli/...` URL for Zeke.
+- Immutable releases are enabled. release-please doesn't upload assets, so that's fine; if you add assets, use release-please `draft: true`.
